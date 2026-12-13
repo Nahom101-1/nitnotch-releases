@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NitNotch — a music player for the MacBook notch</title>
+  <meta name="description" content="NitNotch is a music player that lives in the MacBook notch: now playing, lyrics, a clipboard tray and meeting reminders. Free during the beta.">
+  <meta property="og:title" content="NitNotch — a music player for the MacBook notch">
+  <meta property="og:description" content="Now playing, lyrics and more, in the MacBook notch. Free during the beta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nitnotch.nahom.no/">
+  <meta property="og:image" content="https://nitnotch.nahom.no/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NitNotch's player open in the MacBook notch">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#"><img src="img/icon.png" alt="" width="20" height="20">NitNotch</a>
+      <nav>
+        <a href="#music">Music</a>
+        <a href="#more">Features</a>
+        <a href="#price">Price</a>
+        <a href="#install">Install</a>
+        <a class="nav-cta" data-link="download" href="#install">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <h1>NitNotch</h1>
+      <p class="lede">A music player that lives in your MacBook's notch. Hover over it to see what's playing, skip a track or read the lyrics.</p>
+      <div class="actions">
+        <a class="btn primary" data-link="download" href="#install">Download the beta</a>
+        <a class="link" href="#price">Pricing ›</a>
+      </div>
+      <p class="fine">Free during the beta. macOS 14 or later.</p>
+
+      <!-- NitNotch's real views, rendered from the app (NitNotchTests/WebsiteRenders.swift) -->
+      <div class="screen" aria-label="NitNotch opening from the notch into a music player">
+        <div class="wallpaper"></div>
+        <div class="menubar"><span class="apple"></span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="clock">9:41</span></div>
+        <img class="shot" data-shot="music" src="img/real/closed-music.png" alt="" style="--w: 31.9%">
+        <img class="shot open" data-shot="open" src="img/real/open-player.png" alt="The open notch playing Velvet Hours by The Lanterns" style="--w: 69.1%">
+        <img class="shot" data-shot="meeting" src="img/real/closed-meeting.png" alt="" style="--w: 41%">
+        <img class="shot" data-shot="agent" src="img/real/closed-agent.png" alt="" style="--w: 41%">
+        <img class="shot" data-shot="timer" src="img/real/closed-timer.png" alt="" style="--w: 34.2%">
+        <div class="cursor"></div>
+      </div>
+    </section>
+
+    <!-- Music -->
+    <section id="music" class="band">
+      <p class="kicker">Music</p>
+      <h2>Now playing, in the notch</h2>
+      <p class="sub">Hover over the notch to open the player, move away to close it. Works with Spotify and Apple Music, and with most audio in your browser, YouTube Music included.</p>
+      <img class="product" src="img/real/open-player.png" alt="NitNotch's player: album cover, song title, progress and controls" loading="lazy">
+    </section>
+
+    <section class="band">
+      <h2>Colours from the album art</h2>
+      <p class="sub">The player takes its colours from the cover of the song that's playing.</p>
+      <div class="stack" aria-hidden="true">
+        <img src="img/real/open-player-blue.png" alt="" loading="lazy">
+        <img src="img/real/open-player-green.png" alt="" loading="lazy">
+        <img class="on" src="img/real/open-player.png" alt="" loading="lazy">
+      </div>
+    </section>
+
+    <section class="band split">
+      <div>
+        <h2>Lyrics</h2>
+        <p class="sub">Synced lyrics show beside the notch while a song plays, line by line. You can turn them off.</p>
+      </div>
+      <div class="lyrics" aria-hidden="true">
+        <p>We drove all night with the windows down</p>
+        <p class="now">So the city could hear us sing</p>
+        <p>And the radio sang it back</p>
+      </div>
+    </section>
+
+    <section class="band split selfie">
+      <div class="selfie-art">
+        <img src="img/real/selfie-card.png" alt="A lyric selfie: a photo tinted in the album's colours, the lyric &quot;So the city could hear us sing&quot; written on it and the album cover in the corner" loading="lazy">
+      </div>
+      <div>
+        <h2>Lyric selfies</h2>
+        <p class="sub">Open the mirror in the notch while a song plays and the current lyric shows over your picture. Press the shutter: after a 3-2-1 countdown you get a photo with the lyric written on it, tinted in the album's colours, with the cover in the corner. It goes straight to the Tray, ready to send.</p>
+      </div>
+    </section>
+
+    <!-- More features -->
+    <section id="more" class="band">
+      <p class="kicker">Also</p>
+      <h2>Other things it does</h2>
+      <div class="grid">
+        <article class="tile">
+          <div class="tile-art"><img src="img/real/closed-meeting.png" alt="" loading="lazy"></div>
+          <h3>Meeting reminders</h3>
+          <p>A few minutes before a meeting, the notch shows it. One click shows your camera and whether your light is good, then joins the Zoom, Meet or Teams call.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-art"><img src="img/real/closed-timer.png" alt="" loading="lazy"></div>
+          <h3>Focus timer</h3>
+          <p>Start a timer from the notch. The time left shows next to it while it runs.</p>
+        </article>
+        <article class="tile wide">
+          <div class="tile-art"><img src="img/real/tray.png" alt="" loading="lazy"></div>
+          <h3>Clipboard, screenshots and downloads</h3>
+          <p>Recent copies, screenshots and downloads stay in the Tray, so you can copy them again or drag them into another app.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-art"><img src="img/real/closed-agent.png" alt="" loading="lazy"></div>
+          <h3>Claude Code and Codex alerts</h3>
+          <p>Optional. The notch tells you when an agent finishes or needs input, and when a GitHub Actions run ends.</p>
+        </article>
+        <article class="tile">
+          <div class="tile-art glyphs"><span>🔈</span><span>☀︎</span><span>🔋</span></div>
+          <h3>Volume, brightness and battery</h3>
+          <p>Shown in the notch instead of the overlay in the middle of the screen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band">
+      <p class="kicker">macOS 26</p>
+      <h2>Black or glass</h2>
+      <p class="sub">Keep the notch solid black, or make it Liquid Glass: black where it meets the top of the screen, so it blends with the camera, then clearing to see-through at the bottom edge. A slider sets how clear, and the glass can pick up the album's colour.</p>
+    </section>
+
+    <section class="band">
+      <p class="kicker">Every Mac</p>
+      <h2>Fits your Mac</h2>
+      <p class="sub">NitNotch works out what's at the top of your screen. On a MacBook with a notch it grows out of the notch. On a Mac or display without one it adds a notch that looks built in. On the new MacBook Pro with Dynamic Island it floats as a pill around the camera.</p>
+      <img class="product wide" src="img/real/notch-styles.png" alt="NitNotch on a MacBook with a notch, on a Mac without one, and as a pill on a MacBook Pro with Dynamic Island" loading="lazy">
+    </section>
+
+    <!-- Light -->
+    <section class="band light">
+      <p class="kicker">Performance</p>
+      <h2>Lightweight</h2>
+      <p class="sub">NitNotch is a native Swift app. Its animations run on the GPU, so it barely registers in Activity Monitor, even with music playing.</p>
+      <dl class="stats">
+        <div><dt>&lt; 1%</dt><dd>CPU with music playing</dd></div>
+        <div><dt>~40 MB</dt><dd>memory</dd></div>
+        <div><dt>Native</dt><dd>Swift, no Electron</dd></div>
+      </dl>
+    </section>
+
+    <!-- Price -->
+    <section id="price" class="band">
+      <p class="kicker">Price</p>
+      <h2>Free while in beta</h2>
+      <p class="sub">Every feature is free during the beta. After it, NitNotch is $4.99 a year, with 3 days free to try it first.</p>
+      <ul class="ticks">
+        <li>Every feature</li>
+        <li>Up to 3 Macs</li>
+        <li>All updates</li>
+        <li>Cancel in one click</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" data-link="download" href="#install">Download the beta</a>
+        <a class="btn" data-link="buy" href="#price">Buy now</a>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="band">
+      <p class="kicker">Install</p>
+      <h2>Installing</h2>
+      <ol class="steps">
+        <li><span>1</span><h3>Download</h3><p><b>NitNotch.dmg</b> lands in your Downloads.</p></li>
+        <li><span>2</span><h3>Drag it in</h3><p>Open it and drag NitNotch onto <b>Applications</b>.</p></li>
+        <li><span>3</span><h3>Open it</h3><p>Play a song and move your mouse to the top of the screen.</p></li>
+      </ol>
+      <div class="actions">
+        <a class="btn primary big" data-link="download" href="#install">Download NitNotch</a>
+      </div>
+      <p class="fine">Version <span data-version>0.9.3</span> · macOS 14 Sonoma or later · Apple silicon and Intel</p>
+      <details class="help" id="gatekeeper">
+        <summary>Your Mac says it "can't check" NitNotch?</summary>
+        <p>macOS asks this the first time you open an app from outside the App Store:</p>
+        <ol>
+          <li>Open <b>System Settings</b> and click <b>Privacy &amp; Security</b>.</li>
+          <li>Scroll to <i>"NitNotch was blocked…"</i> and click <b>Open Anyway</b>.</li>
+          <li>Confirm with your password or Touch ID.</li>
+        </ol>
+        <p>The button only shows for about an hour after you try to open NitNotch. If it's gone, open NitNotch again first.</p>
+        <p>If macOS says NitNotch is <i>"damaged"</i> instead, there's no button. Paste this into Terminal, then open NitNotch again:</p>
+        <pre><code>xattr -dr com.apple.quarantine /Applications/NitNotch.app</code></pre>
+      </details>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band faq">
+      <h2>FAQ</h2>
+      <details><summary>Does it work if my Mac has no notch?</summary>
+        <p>Yes. On Macs and displays without a notch (MacBook Neo, older MacBooks, iMacs, external monitors), NitNotch adds a notch sized like a MacBook's, so it looks built in. On the MacBook Pro with Dynamic Island it floats as a pill around the camera. You can pick the style for each display in Settings → Look.</p></details>
+      <details><summary>Which music apps does it work with?</summary>
+        <p>Spotify and Apple Music, plus most music and video playing in your browser, YouTube Music included.</p></details>
+      <details><summary>Is it free?</summary>
+        <p>Yes, while it's in beta. After the beta it's $4.99 a year, with 3 free days to try it first. When those run out NitNotch asks you to subscribe. Nothing is charged automatically: you pay only if you choose to, and your settings are kept.</p></details>
+      <details><summary>How do I cancel?</summary>
+        <p>In NitNotch's settings, open <b>Licence</b> and click <b>Manage Subscription</b>.</p></details>
+      <details><summary>Is my data private?</summary>
+        <p>Your music, files and calendar stay on your Mac. If you agree to it, NitNotch sends an anonymous daily count of which features were used, so we know what to improve. You can turn it off any time.</p></details>
+      <details><summary>Something isn't working</summary>
+        <p>Click the NitNotch icon in the menu bar and choose <b>Send Feedback…</b>. We read every message.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Nahom Berhane Admasu. Payments by Polar.</p>
+  </footer>
+  <script src="app.js"></script>
+  <!-- Cloudflare Web Analytics: page views only, no cookies -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ab33831f7bf64c1d9d487962e07c1264"}'></script>
+</body>
+</html>
