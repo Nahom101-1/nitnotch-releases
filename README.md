@@ -23,5 +23,8 @@ and "this felt weird" are all welcome.
 
 ## Licence
 
-NitNotch is licensed under the GNU GPL v3. Each release includes the complete source
-(`NitNotch-<version>-source.zip`).
+© 2026 Nahom Berhane Admasu. All rights reserved. NitNotch is licensed under its
+end-user licence agreement, which ships inside the app (Settings → About).
+
+Betas 0.9.0 to 0.9.2 were released under the GNU GPL v3 with their source attached; those
+releases and their source stay as published.
