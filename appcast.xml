@@ -3,5 +3,14 @@
   <channel>
     <title>NitNotch beta</title>
     <language>en</language>
+    <item>
+      <title>NitNotch 0.9.0</title>
+      <pubDate>Sun, 13 Dec 2026 11:13:43 GMT</pubDate>
+      <sparkle:version>1024512</sparkle:version>
+      <sparkle:shortVersionString>0.9.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>First beta: lyric selfies, a camera check before calls, the Tray, much lower CPU.</p>]]></description>
+      <enclosure url="https://github.com/Nahom101-1/nitnotch-releases/releases/download/v0.9.0/NitNotch-0.9.0.dmg" type="application/octet-stream" sparkle:edSignature="IezVZU3HyZ7AakrEpyznt6bvoRa9HsknXOgkN1lkSGHLMywe1qd8TBCS3bCDY5MPoyAy/onNv4RrqdD3HqgwAA==" length="7954845" />
+    </item>
   </channel>
 </rss>
