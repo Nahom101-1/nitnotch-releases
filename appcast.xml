@@ -4,6 +4,15 @@
     <title>NitNotch beta</title>
     <language>en</language>
     <item>
+      <title>NitNotch 0.9.3</title>
+      <pubDate>Sun, 13 Dec 2026 13:21:28 GMT</pubDate>
+      <sparkle:version>1024639</sparkle:version>
+      <sparkle:shortVersionString>0.9.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>&lt;ul&gt;&lt;li&gt;Liquid Glass notch: black where it meets the top of the screen, clearing to see-through at the bottom. Settings → Look → Notch material, with a live preview.&lt;/li&gt;&lt;li&gt;Much lighter: about 30 MB of memory instead of several hundred, and no CPU spike at login.&lt;/li&gt;&lt;li&gt;Brightness keys with ⌘ show the right level.&lt;/li&gt;&lt;li&gt;NitNotch is now licensed under its own end-user licence agreement.&lt;/li&gt;&lt;/ul&gt;</p>]]></description>
+      <enclosure url="https://github.com/Nahom101-1/nitnotch-releases/releases/download/v0.9.3/NitNotch-0.9.3.dmg" type="application/octet-stream" sparkle:edSignature="n/BbyQCRSPqmtTuvtAHTPV5STXfMPZpld03zieKehTTX7wwfqvjaA3SGP3BPwJpoPX1gb+MdF0G+6dxzGmWmDg==" length="7860672" />
+    </item>
+    <item>
       <title>NitNotch 0.9.2</title>
       <pubDate>Sun, 13 Dec 2026 12:14:13 GMT</pubDate>
       <sparkle:version>1024572</sparkle:version>
