@@ -4,6 +4,15 @@
     <title>NitNotch beta</title>
     <language>en</language>
     <item>
+      <title>NitNotch 0.9.4</title>
+      <pubDate>Sun, 13 Dec 2026 13:34:20 GMT</pubDate>
+      <sparkle:version>1024651</sparkle:version>
+      <sparkle:shortVersionString>0.9.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>&lt;ul&gt;&lt;li&gt;Choose where sound plays (speakers, AirPods, AirPlay) from the button next to lyrics in the player.&lt;/li&gt;&lt;li&gt;The glass notch is smoother where it fades out of the black.&lt;/li&gt;&lt;li&gt;Fixes and cleanups under the hood.&lt;/li&gt;&lt;/ul&gt;</p>]]></description>
+      <enclosure url="https://github.com/Nahom101-1/nitnotch-releases/releases/download/v0.9.4/NitNotch-0.9.4.dmg" type="application/octet-stream" sparkle:edSignature="EC+DOkVO2EYWisoW9IThlgcyfdfwx1Wlgq18gpfXIDipKQEuClY/02g2rg9vTH7iJAx6eik2WFOY2Nptts6bAg==" length="7867500" />
+    </item>
+    <item>
       <title>NitNotch 0.9.3</title>
       <pubDate>Sun, 13 Dec 2026 13:21:28 GMT</pubDate>
       <sparkle:version>1024639</sparkle:version>
