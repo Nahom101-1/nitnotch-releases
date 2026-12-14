@@ -4,7 +4,7 @@ const CONFIG = {
   download: "https://github.com/Nahom101-1/nitnotch-releases/releases/latest/download/NitNotch.dmg",
   // Polar checkout link; empty hides the Buy button
   buy: "",
-  version: "0.9.4",
+  version: "0.9.5",
 };
 
 for (const link of document.querySelectorAll("[data-download]")) link.href = CONFIG.download;
@@ -917,17 +917,14 @@ const pingCopy = {
   codex: { status: "ok", badge: "Done", title: "Codex is done", detail: "site" },
 };
 
-// Christmas countdown, shared with festive.js: the notch's wing and its peek
-function christmasCountdown(today = new Date()) {
-  const year = today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
-  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const days = Math.round((new Date(year, 11, 25) - midnight) / 864e5);
-  if (days > 1) return { wing: `${days} d`, title: `${days} days to Christmas` };
-  if (days === 1) return { wing: "Eve", title: "Christmas Eve" };
-  if (days === 0) return { wing: "Today", title: "Merry Christmas" };
-  return { wing: "✦", title: today.getMonth() === 0 ? "Happy New Year" : "Happy holidays" };
+// The season's greeting, as the app's hover peek words it (FestiveSeason.greeting)
+function christmasGreeting(today = new Date()) {
+  if (today.getMonth() === 0) return "Happy New Year";
+  if (today.getDate() === 24) return "Christmas Eve";
+  if (today.getDate() === 25) return "Merry Christmas";
+  return "Happy holidays";
 }
-if (festive) pingCopy.xmas = { status: "festive", badge: "", title: christmasCountdown().title, detail: "from NitNotch" };
+if (festive) pingCopy.xmas = { status: "festive", badge: "", title: christmasGreeting(), detail: "from NitNotch" };
 
 function showPing(root, key) {
   const ping = pingCopy[key];
