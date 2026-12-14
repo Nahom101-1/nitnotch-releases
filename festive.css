@@ -1,0 +1,265 @@
+/* Christmas, from 1 December to 6 January (html[data-season="christmas"]): the notch as a
+   little snow globe. Bulbs glow with opacity only; snow, the sleigh and confetti draw on
+   canvas from festive.js. Reduced motion holds everything still. */
+.festive-only { display: none; }
+[data-season="christmas"] .festive-only { display: revert; }
+[data-season="christmas"] .season-off { display: none; }
+[data-status="festive"] { --ping: #ffd27a; }
+
+/* The carols' covers and the colours the player takes from them */
+[data-theme="jingle"] {
+  --cover-image: url("img/demo-covers/jingle.webp");
+  --screen-top: #2a0f17; --screen-low: #7a2131; --ribbon: #a83a46; --rim: #e2a25a;
+  --track-progress: #ffd27a; --transport: #b3263c;
+  --selector-paper: #e6c3bf; --stage-light: #7a2131;
+}
+[data-theme="holly"] {
+  --cover-image: url("img/demo-covers/holly.webp");
+  --screen-top: #0d2118; --screen-low: #1f5136; --ribbon: #2f7a4f; --rim: #ff8fa6;
+  --track-progress: #ff8fa6; --transport: #2f7a4f;
+  --selector-paper: #b9d3bf; --stage-light: #1f5136;
+}
+[data-theme="fir"] {
+  --cover-image: url("img/demo-covers/fir.webp");
+  --screen-top: #0b1228; --screen-low: #23366b; --ribbon: #2f4d8f; --rim: #ffd27a;
+  --track-progress: #ffd27a; --transport: #2f4d8f;
+  --selector-paper: #bfc8e2; --stage-light: #23366b;
+}
+
+/* ---------- Glass bulbs on a wire ---------- */
+.garland { position: absolute; pointer-events: none; }
+.garland-wire { position: absolute; inset: 0 0 auto; width: 100%; overflow: visible; }
+.garland-wire path { fill: none; stroke: #3c4b3f; stroke-width: 1.6; stroke-linecap: round; }
+.bulb {
+  --bw: 10px;
+  position: absolute;
+  width: var(--bw);
+  height: calc(var(--bw) * 1.5);
+  translate: -50% 0;
+  rotate: var(--r);
+  transform-origin: 50% 0;
+  /* the socket */
+  background: linear-gradient(90deg, #4a4a50, #9a9aa2 45%, #3a3a40) 50% 0 / 54% 30% no-repeat;
+}
+.bulb::before {
+  /* the glass, lit from inside, with a highlight */
+  content: "";
+  position: absolute;
+  inset: 26% 0 0;
+  border-radius: 50% 50% 46% 46% / 56% 56% 44% 44%;
+  background:
+    radial-gradient(circle at 34% 28%, #fff 0 10%, transparent 26%),
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--c) 45%, #fff) 0 22%, var(--c) 52%, color-mix(in srgb, var(--c) 55%, #000) 100%);
+}
+.bulb::after {
+  /* the glow around it */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: calc(var(--bw) * 4.4);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 18%, transparent) 55%, transparent);
+  opacity: .7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bulb::after { animation: bulb-glow 2.8s ease-in-out calc(var(--i) * -.35s) infinite alternate; will-change: opacity; }
+  /* Quicker while music plays, like the app's pulse */
+  :root:has(.demo[data-playing="true"]) .garland--notch .bulb::after { animation-duration: .46s; }
+}
+@keyframes bulb-glow { from { opacity: .12; } to { opacity: .9; } }
+
+/* ---------- Hero: a winter night ---------- */
+[data-season="christmas"] .hero { position: relative; }
+[data-season="christmas"] :is(.hero-copy, .hero-display) { position: relative; z-index: 1; }
+.winter-sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.winter-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.winter-flight { position: absolute; inset: 0; }
+.winter-moon {
+  position: absolute;
+  top: 7%;
+  right: 6%;
+  width: clamp(64px, 8.5vw, 124px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 64% 36%, #e7dcc4 0 7%, transparent 8%),
+    radial-gradient(circle at 34% 62%, #e4d8bd 0 10%, transparent 11%),
+    radial-gradient(circle at 58% 74%, #e9dec7 0 5%, transparent 6%),
+    radial-gradient(circle at 40% 36%, #fffaf0, #f3e7cd 58%, #dccba5);
+  box-shadow: 0 0 40px 6px rgb(255 238 200 / .22), 0 0 120px 40px rgb(255 238 200 / .08);
+}
+.sleigh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(150px, 15vw, 230px);
+  fill: #f5e9da;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgb(255 226 160 / .35));
+  will-change: transform;
+}
+.sleigh .antler, .sleigh .leg, .sleigh .rein, .sleigh .runner { fill: none; stroke: #f5e9da; }
+.sleigh .antler { stroke-width: 1.6; }
+.sleigh .leg { stroke-width: 2.6; transform-box: fill-box; }
+.sleigh .leg-front { transform-origin: 80% 0; }
+.sleigh .leg-back { transform-origin: 0 0; }
+.sleigh .rein { stroke: #ffd27a; stroke-width: 1; opacity: .8; }
+.sleigh .runner { stroke: #ffd27a; stroke-width: 2.4; }
+.sleigh .trim { fill: none; stroke: #ffd27a; stroke-width: 1.4; }
+.sleigh .suit { fill: #ff4f7b; stroke: #ff4f7b; stroke-width: 3; }
+.sleigh path.suit:not([d*="q"]) { fill: none; }
+.sleigh .face { fill: #ffe3cf; }
+.sleigh .beard { fill: #fff; }
+.sleigh .sack { fill: #c9a06a; }
+.sleigh .rudolph { fill: #ff4f7b; filter: drop-shadow(0 0 3px #ff4f7b); }
+@media (prefers-reduced-motion: no-preference) {
+  .sleigh .leg-front { animation: gallop .34s ease-in-out infinite alternate; }
+  .sleigh .leg-back { animation: gallop .34s ease-in-out -.17s infinite alternate-reverse; }
+}
+@keyframes gallop { from { rotate: -16deg; } to { rotate: 18deg; } }
+
+.garland--hero { inset: 0 0 auto; height: 64px; z-index: 3; }
+
+/* Snow settled on the lid and the Dock */
+[data-season="christmas"] .hero .bezel::before,
+[data-season="christmas"] .mac-dock::before {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 9% 120% at 6% 100%, #fff 58%, transparent 62%),
+    radial-gradient(ellipse 13% 150% at 19% 100%, #f7f9ff 58%, transparent 62%),
+    radial-gradient(ellipse 10% 110% at 33% 100%, #fff 58%, transparent 62%),
+    radial-gradient(ellipse 16% 160% at 50% 100%, #f4f7fd 58%, transparent 62%),
+    radial-gradient(ellipse 11% 120% at 66% 100%, #fff 58%, transparent 62%),
+    radial-gradient(ellipse 14% 140% at 81% 100%, #f7f9ff 58%, transparent 62%),
+    radial-gradient(ellipse 9% 110% at 94% 100%, #fff 58%, transparent 62%),
+    linear-gradient(transparent 62%, #fff 62%);
+  filter: drop-shadow(0 1px 1px rgb(120 140 190 / .45));
+}
+[data-season="christmas"] .hero .bezel::before { left: 2.5%; right: 2.5%; top: -7px; height: 11px; }
+[data-season="christmas"] .mac-dock::before { left: 4%; right: 4%; top: -1cqi; height: 1.5cqi; }
+[data-season="christmas"] .hero .bezel::after {
+  /* a few sparkles in the snow */
+  content: "";
+  position: absolute;
+  z-index: 7;
+  left: 6%;
+  right: 6%;
+  top: -6px;
+  height: 6px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 50%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 37% 30%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 58% 60%, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle at 83% 40%, #fff 0 1px, transparent 1.6px);
+  filter: drop-shadow(0 0 2px #fff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-season="christmas"] .hero .bezel::after { animation: glint 3.2s steps(3) infinite; }
+}
+@keyframes glint { 50% { opacity: .2; } }
+
+/* ---------- The hero notch: lights under it, a tree and the countdown in its wings ---------- */
+.camera .garland--notch { top: calc(100% - 1px); left: 7%; right: 7%; height: 14px; transition: opacity 160ms ease-out; }
+.demo[data-open="true"] .camera .garland--notch { opacity: 0; }
+.xmas-wing { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.xmas-tree {
+  position: absolute;
+  left: .7em;
+  top: calc(var(--notch-row) / 2);
+  height: calc(var(--notch-row) * .74);
+  translate: 0 -50%;
+  overflow: visible;
+}
+.tree-star { fill: #ffd27a; filter: drop-shadow(0 0 2px #ffd27a); }
+.tree-body { fill: #2fb16a; }
+.tree-trunk { fill: #7a5236; }
+.tw { fill: #ffd27a; }
+.tw-1 { fill: #ff4f7b; }
+.tw-2 { fill: #6fa8ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .tw { animation: tw 1.1s steps(1) infinite; }
+  .tw-2 { animation-delay: -.37s; }
+  .tw-3 { animation-delay: -.74s; }
+  .tree-star { animation: glint 2.4s steps(2) infinite; }
+}
+@keyframes tw { 50% { opacity: .25; } }
+.xmas-count {
+  position: absolute;
+  right: .8em;
+  top: calc(var(--notch-row) / 2);
+  translate: 0 -50%;
+  color: #ffd27a;
+  font: 500 calc(var(--notch-row) * .36)/1 NitMono, ui-monospace, monospace;
+  white-space: nowrap;
+}
+.camera .xmas-wing { font-size: calc(var(--notch-row) * .3); }
+
+/* At rest, and for its own alert, the closed notch shows the tree and the days */
+:root[data-season="christmas"] .demo[data-open="false"]:not([data-playing="true"]):not([data-ping]) {
+  --notch-compact: calc(var(--notch-hardware) + 15cqi);
+}
+:root[data-season="christmas"] .demo[data-open="false"]:not([data-playing="true"]):is(:not([data-ping]), [data-ping="xmas"]) .xmas-wing { opacity: 1; }
+.demo[data-ping="xmas"] .notch-ping :is(.ping-glyph, .ping-badge) { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo:not([data-instant]) .xmas-wing { transition: opacity 160ms ease-out var(--native-text-delay); }
+}
+
+/* ---------- Music: the showcase notch's lights ---------- */
+[data-season="christmas"] .selector-preview { position: relative; }
+.garland--showcase { height: 20px; }
+
+/* ---------- Tray, meetings and focus: the same winter night ---------- */
+[data-season="christmas"] .extras { position: relative; overflow: hidden; isolation: isolate; }
+[data-season="christmas"] .extras > :not(.winter-sky, .garland, .extras-drift) { position: relative; z-index: 1; }
+.winter-sky--extras { z-index: 0; border-radius: inherit; }
+.garland--extras { inset: 0 0 auto; height: 52px; z-index: 2; }
+[data-season="christmas"] .extras h2 { padding-top: clamp(14px, 2vw, 26px); }
+/* Snow resting on the clip stage and on each clip */
+[data-season="christmas"] :is(.extras-stage, .extras .utility-edge) { overflow: visible; }
+[data-season="christmas"] :is(.extras-stage, .extras .utility-edge)::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: -6px 6px auto;
+  height: 11px;
+  pointer-events: none;
+  border-radius: 10px 10px 4px 4px;
+  background:
+    radial-gradient(ellipse 22px 7px at 12% 100%, #f5e9da 60%, transparent 62%),
+    radial-gradient(ellipse 30px 8px at 38% 100%, #fbf4ea 60%, transparent 62%),
+    radial-gradient(ellipse 26px 7px at 66% 100%, #f5e9da 60%, transparent 62%),
+    radial-gradient(ellipse 20px 6px at 90% 100%, #fbf4ea 60%, transparent 62%),
+    linear-gradient(#fbf4ea, #e9dfd2) 0 100% / 100% 5px no-repeat;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35));
+}
+.extras-drift {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: 46px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 60px at 18% 100%, rgb(245 233 218 / .16), transparent 70%),
+    radial-gradient(ellipse 40% 70px at 72% 100%, rgb(245 233 218 / .2), transparent 70%);
+}
+.snowman {
+  position: absolute;
+  right: clamp(14px, 3vw, 40px);
+  bottom: 4px;
+  width: clamp(34px, 3.6vw, 52px);
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / .4));
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snowman { animation: snowman-sway 3.6s ease-in-out infinite alternate; }
+}
+@keyframes snowman-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+@media (max-width: 620px) { .snowman { display: none; } }
