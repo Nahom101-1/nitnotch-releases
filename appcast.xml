@@ -4,6 +4,15 @@
     <title>NitNotch beta</title>
     <language>en</language>
     <item>
+      <title>NitNotch 0.9.5</title>
+      <pubDate>Mon, 14 Dec 2026 18:27:08 GMT</pubDate>
+      <sparkle:version>1026385</sparkle:version>
+      <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Christmas in your notch until 6 January: a tree, lights and snow, and Santa now and then (turn it off in Settings → Look). Copy a song&#x27;s link from the player, VoiceOver labels, a solid notch with Reduce transparency, lower memory after the notch closes, and a crash fix.</p>]]></description>
+      <enclosure url="https://github.com/Nahom101-1/nitnotch-releases/releases/download/v0.9.5/NitNotch-0.9.5.dmg" type="application/octet-stream" sparkle:edSignature="eyjzIteu9TxCQCxcuAqZuHX96DKhP47PCxFXdb/uoFjSPRlyVjs4LEdypPf0abv83Nae8LXs11KKhneeuS9GBg==" length="7992371" />
+    </item>
+    <item>
       <title>NitNotch 0.9.4</title>
       <pubDate>Sun, 13 Dec 2026 13:34:20 GMT</pubDate>
       <sparkle:version>1024651</sparkle:version>
